@@ -149,7 +149,6 @@ namespace LibGame::Detect {
                 toRealworld = true;
             }
 
-
             options.minConfidence = args.confidence;
             options.grayscale = args.grayscale;
 

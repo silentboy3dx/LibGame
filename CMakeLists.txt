@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.10)
 cmake_policy(SET CMP0074 NEW)
 
 project(LibGame VERSION 1.0.0 LANGUAGES CXX)
@@ -141,7 +142,6 @@ if (SPARKLE_SUPERBUILD)
     target_link_libraries(LibGame PUBLIC LibIO)
     target_link_libraries(LibGame PUBLIC LibOS)
 
-
 else()
 
     include(LibGraphics-LibGame)
@@ -169,6 +169,12 @@ target_link_libraries(LibGame
             opencv_imgcodecs
             opencv_videoio
 )
+
+if(HAVE_CUDA_TOOLKIT)
+    message(STATUS "❤️  ${PROJECT_NAME} USING OpenCV with Cuda")
+else()
+    message(STATUS "❌ ${PROJECT_NAME} USING OpenCV without Cuda")
+endif()
 
 include(GNUInstallDirs)
 

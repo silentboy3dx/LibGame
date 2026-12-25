@@ -4,7 +4,8 @@ if (WIN32)
     list(APPEND CMAKE_PREFIX_PATH "C:/Program Files/LibGraphics")
 endif()
 
-if(OpenCV_CUDA_VERSION)
+if(HAVE_CUDA_TOOLKIT)
+    message(STATUS "LibGame turning On Cuda support")
     add_definitions(-DOPENCV_WITH_CUDA)
 endif()
 
